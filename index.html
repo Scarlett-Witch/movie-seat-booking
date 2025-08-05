@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Seat Booking</title>
+  
+
+  <style>
+    @import url("https://fonts.googleapis.com/css?family=Lato&display=swap");
+
+    * {
+      box-sizing: border-box;
+    }
+
+   body {
+  background-color: black;
+  background-image: url('715534.png'); /* 🔹 Use relative path to image */
+  background-size: cover;              /* 🔹 Make it fill the screen */
+  background-position: center;         /* 🔹 Center the image */
+  background-attachment: fixed;        /* 🔹 Fixed background while scrolling */
+  
+  color: #fff;
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+}
+
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2.5rem;
+    }
+
+    @media (min-width: 600px) {
+      h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+  .container {
+    flex-direction: column; /* stacked layout for small screens */
+    align-items: center;
+  }
+}
+
+
+    .movie-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .movie-container select {
+      background-color: black;
+      border: 1px solid white;
+      border-radius: 5px;
+      font-size: 16px;
+      color: white;
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .showcase {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 20px auto;
+      max-width: 400px;
+    }
+
+    .showcase li {
+      display: flex;
+      align-items: center;
+      margin: 10px;
+    }
+
+    .showcase .seat {
+      margin-right: 5px;
+    }
+
+    .container {
+      perspective: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+    }
+
+    .screen {
+      background-color: white;
+      height: 100px;
+      width: 100%;
+      max-width: 500px;
+      margin: 15px 0;
+      transform: rotateX(-48deg);
+      box-shadow: 0 3px 10px rgba(255, 255, 255, 0.7);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 5px;
+      max-width: 500px;
+    }
+
+    .seat {
+      background-color:grey;
+      height: 20px;
+      width: 25px;
+      margin: 4px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      transition: transform 0.2s;
+      border-radius: 8px;
+  background-color: rgba(255,255,255,0.2);
+  border: 1px solid white;
+  color: white;
+  font-weight: bold;
+  font-size: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+    }
+
+    .seat:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+
+    .seat.selected {
+      background-color: green;
+    }
+
+    .seat.sold {
+      background-color: white;
+    }
+
+    .seat:not(.sold):hover {
+      cursor: pointer;
+      transform: scale(1.2);
+    }
+
+    .showcase .seat:not(.sold):hover {
+      cursor: default;
+      transform: none;
+    }
+
+    .text {
+      margin: 20px 0;
+    }
+
+    .text span {
+      color: rgb(158, 248, 158);
+    }
+  </style>
+</head>
+<body>
+  <div style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.60);
+    z-index: -1;">
+  </div>
+  <h1>BookYourShow</h1>
+  <div class="movie-info" id="movie-info">
+  <img id="movie-poster" src="poster1.jpg" alt="Movie Poster" style="height: 200px; border-radius: 12px;">
+  <p id="movie-description" style="color: white; font-size: 16px;">
+    A beautiful animated movie about weather and love in Tokyo.
+  </p>
+</div>
+
+  <div class="movie-container">
+    <label>Select a movie:</label>
+    <select id="movie">
+  <option value="YourName">Your Name (RS.220)</option>
+  <option value="WeatheringWithYou">Weathering with You (RS.200)</option>
+  <option value="AOT">Attack on Titan (RS.220)</option>
+  <option value="SoloLeveling">Solo Leveling (RS.230)</option>
+  <option value="Graveyard">Graveyard of Fireflies (RS.200)</option>
+</select>
+
+  </div>
+
+  <ul class="showcase">
+    <li><div class="seat"></div><small>Available</small></li>
+    <li><div class="seat selected"></div><small>Selected</small></li>
+    <li><div class="seat sold"></div><small>Sold</small></li>
+  </ul>
+
+  <div class="container">
+    <div class="screen"></div>
+    <!-- Repeat rows of seats -->
+    <div class="row">
+      <!-- Repeat as many seats as needed -->
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+    </div>
+    <div class="row">
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+    </div>
+    <!-- Add more rows as needed -->
+  </div>
+
+  <p class="text">
+    You have selected <span id="count">0</span> seat(s) for a price of RS.<span id="total">0</span>
+  </p>
+  <button id="submitBtn">Submit</button>
+
+  <script>
+
+  const container = document.querySelector('.container');
+  const count = document.getElementById('count');
+  const total = document.getElementById('total');
+  const movieSelect = document.getElementById('movie');
+  const submitBtn = document.getElementById('submitBtn');
+
+  let ticketPrice = +movieSelect.value;
+
+  // 🔹 Load or initialize seat data per movie
+  let soldSeatsByMovie = JSON.parse(localStorage.getItem("soldSeatsByMovie")) || {};
+
+  // 🔹 Get current selected movie key
+  function getMovieKey() {
+    return movieSelect.options[movieSelect.selectedIndex].text;
+  }
+
+  // 🔹 Save to localStorage
+  function saveToStorage() {
+    localStorage.setItem("soldSeatsByMovie", JSON.stringify(soldSeatsByMovie));
+  }
+
+  // 🔹 Update seat count and total, and store current selected seats
+  function updateSelectedCount() {
+    const selectedSeats = document.querySelectorAll('.row .seat.selected');
+    const allSeats = document.querySelectorAll('.row .seat');
+    const selectedIndices = [...selectedSeats].map(seat => [...allSeats].indexOf(seat));
+
+    count.innerText = selectedSeats.length;
+    total.innerText = selectedSeats.length * ticketPrice;
+
+    const movieKey = getMovieKey();
+    if (!soldSeatsByMovie[movieKey]) {
+      soldSeatsByMovie[movieKey] = { sold: [], selected: [] };
+    }
+
+    soldSeatsByMovie[movieKey].selected = selectedIndices;
+    saveToStorage();
+  }
+
+  // 🔹 Load sold and selected seats for a movie
+  function loadSeatsForMovie(movieKey) {
+    const allSeats = document.querySelectorAll(".row .seat");
+
+    // Clear all seat states
+    allSeats.forEach(seat => {
+      seat.classList.remove("sold", "selected");
+    });
+
+    const movieData = soldSeatsByMovie[movieKey] || { sold: [], selected: [] };
+
+    movieData.sold.forEach(index => {
+      if (allSeats[index]) {
+        allSeats[index].classList.add("sold");
+      }
+    });
+
+    movieData.selected.forEach(index => {
+      if (allSeats[index]) {
+        allSeats[index].classList.add("selected");
+      }
+    });
+
+    updateSelectedCount();
+  }
+
+  // 🔹 Seat selection toggle
+  container.addEventListener('click', e => {
+    if (
+      e.target.classList.contains('seat') &&
+      !e.target.classList.contains('sold')
+    ) {
+      e.target.classList.toggle('selected');
+      updateSelectedCount();
+    }
+  });
+
+  // 🔹 Movie change handler
+  movieSelect.addEventListener("change", e => {
+    ticketPrice = +e.target.value;
+    const movieKey = getMovieKey();
+    loadSeatsForMovie(movieKey);
+  });
+
+  // 🔹 Submit (confirm booking)
+  submitBtn.addEventListener("click", () => {
+    const movieKey = getMovieKey();
+    const allSeats = document.querySelectorAll(".row .seat");
+    const selectedSeats = document.querySelectorAll(".row .seat.selected");
+
+    if (!soldSeatsByMovie[movieKey]) {
+      soldSeatsByMovie[movieKey] = { sold: [], selected: [] };
+    }
+
+    selectedSeats.forEach(seat => {
+      const index = [...allSeats].indexOf(seat);
+      if (!soldSeatsByMovie[movieKey].sold.includes(index)) {
+        soldSeatsByMovie[movieKey].sold.push(index);
+      }
+
+      seat.classList.remove("selected");
+      seat.classList.add("sold");
+    });
+
+    // Clear selected after submit
+    soldSeatsByMovie[movieKey].selected = [];
+
+    saveToStorage();
+    updateSelectedCount();
+  });
+
+  // 🔹 Initial page load
+  window.addEventListener("DOMContentLoaded", () => {
+    loadSeatsForMovie(getMovieKey());
+  });
+
+  
+  const poster = document.getElementById('movie-poster');
+  const description = document.getElementById('movie-description');
+
+  const movieData = {
+  WeatheringWithYou: {
+    src: 'weathering.jpg',
+    desc: 'A beautiful animated movie about weather and love in Tokyo.',
+    price: 200
+  },
+  YourName: {
+    src: 'name.png',
+    desc: 'Two teenagers mysteriously swap bodies in a story about fate and connection.',
+    price: 220
+  },
+  AOT: {
+    src: 'aot.jpg',
+    desc: 'Humanity fights for survival behind walls in a world of Titans.',
+    price: 220
+  },
+  SoloLeveling: {
+    src: 'solo.png',
+    desc: 'A weak hunter rises to become the strongest through a mysterious system.',
+    price: 230
+  },
+  Graveyard: {
+    src: 'grave.jpg',
+    desc: 'A heartbreaking story of two siblings struggling to survive during WWII.',
+    price: 200
+  }
+};
+
+
+  movieSelect.addEventListener('change', function () {
+    const selected = movieSelect.value;
+    const data = movieData[selected];
+
+    poster.src = data.src;
+    description.textContent = data.desc;
+
+    // Optional: update price if tied to ticket logic
+    ticketPrice = data.price;
+    updateSelectedCount(); // if you have a function for it
+  });
+
+
+
+  </script>
+</body>
+</html>
